@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedant Dev - Hacking Journey Portfolio</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        /* Inline critical styles for loading */
+        body {
+            background: #0a0e27;
+            margin: 0;
+            color: #00ff41;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #0a0e27;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 4px;
+            background: rgba(0, 255, 65, 0.1);
+            border-radius: 2px;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loader-fill {
+            width: 0%;
+            height: 100%;
+            background: #00ff41;
+            box-shadow: 0 0 10px #00ff41;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <h2 class="glitch" data-text="INITIALIZING SYSTEM...">INITIALIZING SYSTEM...</h2>
+        <div class="loader-bar">
+            <div id="loaderFill" class="loader-fill"></div>
+        </div>
+        <p id="loaderStatus">Loading assets...</p>
+    </div>
+
+    <!-- 3D Canvas -->
+    <div id="canvas-container"></div>
+
+    <!-- Game HUD (Overlay) -->
+    <div id="gameHUD" class="game-hud">
+        <!-- Player Status -->
+        <div class="player-status">
+            <div class="player-info">
+                <div class="player-name" id="playerName">PLAYER</div>
+                <div class="player-level" id="playerLevel">LVL 1</div>
+            </div>
+            <div class="health-bar">
+                <div class="health-fill" id="healthFill" style="width: 100%"></div>
+            </div>
+            <div class="xp-bar">
+                <div class="xp-fill" id="xpFill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Quest Tracker -->
+        <div class="quest-tracker">
+            <h3 id="questTitle">MISSION: SYSTEM ACCESS</h3>
+            <ul id="questObjectives">
+                <li class="objective active">Establish secure connection</li>
+                <li class="objective">Scan network perimeter</li>
+            </ul>
+        </div>
+
+        <!-- Notifications -->
+        <div id="notificationCenter" class="notification-center"></div>
+    </div>
+
+    <!-- Game Content -->
+    <div id="gameContent" class="game-content">
+
+        <!-- Level 1 -->
+        <section id="level1" class="level" data-scroll-animate>
+            <h1 class="level-title glitch" data-text="SYSTEM ACCESS">SYSTEM ACCESS</h1>
+            <div class="level-content">
+                <h2 class="subtitle">Mission Brief</h2>
+                <p class="summary-text" id="playerSummary"></p>
+                <div class="objective-box">
+                    <p>Objective: Initialize identity protocols.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Level 2 -->
+        <section id="level2" class="level" data-scroll-animate>
+            <h1 class="level-title glitch" data-text="NETWORK INFILTRATION">NETWORK INFILTRATION</h1>
+            <div class="level-content" data-parallax="0.5">
+                <h2 class="subtitle">Security Specialist Log</h2>
+                <p>Analyzing background data... Extraction complete.</p>
+                <div id="playerFullSummary"></div>
+            </div>
+        </section>
+
+        <!-- Level 3 -->
+        <section id="level3" class="level" data-scroll-animate>
+            <h1 class="level-title glitch" data-text="FIREWALL BREACH">FIREWALL BREACH</h1>
+            <div class="level-content skills-section">
+                <h2 class="subtitle">Skill Tree</h2>
+                <div id="skillTree" class="skill-tree"></div>
+            </div>
+        </section>
+
+        <!-- Level 4 -->
+        <section id="level4" class="level" data-scroll-animate>
+            <h1 class="level-title glitch" data-text="MISSION OBJECTIVES">MISSION OBJECTIVES</h1>
+            <div class="level-content experience-section">
+                <h2 class="subtitle">Experience Logs</h2>
+                <div id="timeline" class="timeline"></div>
+            </div>
+        </section>
+
+        <!-- Level 5 -->
+        <section id="level5" class="level" data-scroll-animate>
+            <h1 class="level-title glitch" data-text="EXPLOIT VAULT">EXPLOIT VAULT</h1>
+            <div class="level-content projects-section">
+                <h2 class="subtitle">Project Repository</h2>
+                <div id="projectVault" class="project-vault"></div>
+            </div>
+        </section>
+
+        <!-- Level 6 -->
+        <section id="level6" class="level" data-scroll-animate>
+            <h1 class="level-title glitch" data-text="SECURITY CLEARANCE">SECURITY CLEARANCE</h1>
+            <div class="level-content">
+                <h2 class="subtitle">Credentials</h2>
+                <div id="credentials" class="credentials"></div>
+            </div>
+        </section>
+
+        <!-- Level 7 -->
+        <section id="level7" class="level" data-scroll-animate>
+            <h1 class="level-title glitch" data-text="FINAL PROTOCOL">FINAL PROTOCOL</h1>
+            <div class="level-content">
+                <h2 class="subtitle">Establish Contact</h2>
+                <div id="bossFight" class="boss-fight"></div>
+                <div id="contactForm" class="contact-form">
+                    <form id="hackerContactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="IDENTIFY YOURSELF" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="ENCRYPTED CHANNEL (EMAIL)" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="4" placeholder="TRANSMIT MESSAGE..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">EXECUTE TRANSMISSION</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Mini-Game Container -->
+    <div id="miniGameContainer" style="display: none;"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Global Error Handler for Debugging
+        window.onerror = function (msg, url, lineNo, columnNo, error) {
+            console.error('SYSTEM_ERROR: ', msg, '\nAt: ', url, ':', lineNo);
+            if (window.gameState) {
+                window.gameState.showNotification("SYSTEM ERROR", "Check console for breakdown logs.");
+            }
+            return false;
+        };
+    </script>
+
+    <!-- Using a single package for Three.js depth if possible, otherwise keeping stable links -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
+
+    <script src="js/data.js"></script>
+    <script src="js/game-state.js"></script>
+    <script src="js/achievements.js"></script>
+    <script src="js/mini-games.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/environment.js"></script>
+    <script src="js/scroll-animations.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
